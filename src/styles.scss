@@ -1,1 +1,67 @@
-/* You can add global styles to this file, and also import other style files */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  background-color: #f4f6f9;
+  color: #2d3748;
+  font-family: 'Inter', sans-serif;
+  line-height: 1.6;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e0;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #a0aec0;
+}
+
+:root {
+  --bg-primary:    #f4f6f9;
+  --bg-white:      #ffffff;
+  --bg-sidebar:    #1e2a3b;
+
+  --text-primary:   #2d3748;
+  --text-secondary: #4a5568;
+  --text-muted:     #718096;
+  --text-white:     #ffffff;
+  --text-sidebar:   #a0aec0;
+
+  --blue-main:   #3182ce;
+  --blue-light:  #ebf8ff;
+  --blue-dark:   #2c5282;
+
+  --green-main:  #38a169;
+  --green-light: #f0fff4;
+
+  --red-main:    #e53e3e;
+  --red-light:   #fff5f5;
+
+  --yellow-main: #d69e2e;
+  --yellow-light:#fffff0;
+
+  --border:      #e2e8f0;
+  --shadow-sm:   0 1px 3px rgba(0,0,0,0.08);
+  --shadow-md:   0 4px 12px rgba(0,0,0,0.1);
+  --shadow-lg:   0 8px 24px rgba(0,0,0,0.12);
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+
+  --transition: 0.25s ease;
+}

@@ -1,0 +1,184 @@
+<div class="layout" [class.sidebar-fechada]="!sidebarAberta()">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <span class="sidebar-logo">📦</span>
+      @if (sidebarAberta()) {
+      <span class="sidebar-title">Estoque</span>
+      }
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-item active">
+        <span class="nav-icon">🏠</span>
+        @if (sidebarAberta()) { <span>Dashboard</span> }
+      </div>
+      <div class="nav-item">
+        <span class="nav-icon">📦</span>
+        @if (sidebarAberta()) { <span>Produtos</span> }
+      </div>
+      <div class="nav-item">
+        <span class="nav-icon">🛒</span>
+        @if (sidebarAberta()) { <span>Pedidos</span> }
+      </div>
+      <div class="nav-item">
+        <span class="nav-icon">🏭</span>
+        @if (sidebarAberta()) { <span>Fornecedores</span> }
+      </div>
+      <div class="nav-item">
+        <span class="nav-icon">🤖</span>
+        @if (sidebarAberta()) { <span>Inteligência Artificial</span> }
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="nav-item" (click)="sair()">
+        <span class="nav-icon">🚪</span>
+        @if (sidebarAberta()) { <span>Sair</span> }
+      </div>
+    </div>
+  </aside>
+
+  <!-- Conteúdo -->
+  <div class="main">
+
+    <!-- Topbar -->
+    <header class="topbar">
+      <button class="toggle-btn" (click)="toggleSidebar()">☰</button>
+      <h1 class="page-title">Dashboard</h1>
+      <div class="topbar-right">
+        <span class="topbar-user">👤 Admin</span>
+      </div>
+    </header>
+
+    <!-- Conteúdo principal -->
+    <div class="content">
+
+      @if (carregando()) {
+      <div class="loading">Carregando dados...</div>
+      } @else {
+
+      <!-- Cards de resumo -->
+      <div class="cards-grid">
+        <div class="card card-blue">
+          <div class="card-icon">📦</div>
+          <div class="card-info">
+            <div class="card-value">{{ totalProdutos }}</div>
+            <div class="card-label">Total de Produtos</div>
+          </div>
+        </div>
+
+        <div class="card card-red">
+          <div class="card-icon">⚠️</div>
+          <div class="card-info">
+            <div class="card-value">{{ totalEstoqueBaixo }}</div>
+            <div class="card-label">Estoque Crítico</div>
+          </div>
+        </div>
+
+        <div class="card card-yellow">
+          <div class="card-icon">🛒</div>
+          <div class="card-info">
+            <div class="card-value">{{ pedidosPendentes }}</div>
+            <div class="card-label">Pedidos Pendentes</div>
+          </div>
+        </div>
+
+        <div class="card card-green">
+          <div class="card-icon">✅</div>
+          <div class="card-info">
+            <div class="card-value">{{ pedidosEntregues }}</div>
+            <div class="card-label">Pedidos Entregues</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gráficos -->
+      <div class="charts-grid">
+        <div class="chart-card">
+          <h3 class="chart-title">Pedidos por Status</h3>
+          <canvas #chartPedidos></canvas>
+        </div>
+        <div class="chart-card">
+          <h3 class="chart-title">Movimentações de Estoque</h3>
+          <canvas #chartMovimentacoes></canvas>
+        </div>
+      </div>
+
+      <!-- Alertas de estoque baixo -->
+      @if (produtosEstoqueBaixo().length > 0) {
+      <div class="alert-section">
+        <h3 class="section-title">
+          ⚠️ Produtos com Estoque Crítico
+        </h3>
+        <div class="table-wrapper">
+          <table class="table">
+            <thead>
+            <tr>
+              <th>Produto</th>
+              <th>Código</th>
+              <th>Estoque Atual</th>
+              <th>Estoque Mínimo</th>
+              <th>Status</th>
+            </tr>
+            </thead>
+            <tbody>
+            @for (produto of produtosEstoqueBaixo(); track produto.id) {
+            <tr>
+              <td>{{ produto.nome }}</td>
+              <td>{{ produto.codigo || '-' }}</td>
+              <td>{{ produto.quantidadeEstoque }}</td>
+              <td>{{ produto.estoqueMinimo }}</td>
+              <td><span class="badge badge-red">Crítico</span></td>
+            </tr>
+            }
+            </tbody>
+          </table>
+        </div>
+      </div>
+      }
+
+      <!-- Módulo IA -->
+      <div class="ia-section">
+        <h3 class="section-title">🤖 Inteligência Artificial</h3>
+
+        <div class="ia-buttons">
+          <button class="btn-ia btn-blue" (click)="analisarEstoque()" [disabled]="carregandoIa()">
+            📊 Analisar Estoque Crítico
+          </button>
+          <button class="btn-ia btn-green" (click)="gerarRelatorio()" [disabled]="carregandoIa()">
+            📋 Relatório Executivo
+          </button>
+        </div>
+
+        <div class="ia-sugestao">
+          <input
+            type="text"
+            class="form-input"
+            placeholder="Ex: Eletrônicos, Alimentos..."
+            [(ngModel)]="categoriaIa">
+          <button class="btn-ia btn-purple" (click)="sugerirProdutos()" [disabled]="carregandoIa()">
+            💡 Sugerir Produtos em Alta
+          </button>
+        </div>
+
+        @if (carregandoIa()) {
+        <div class="ia-loading">
+          <div class="spinner"></div>
+          Consultando IA...
+        </div>
+        }
+
+        @if (respostaIa()) {
+        <div class="ia-resultado">
+          <h4 class="ia-titulo">{{ tituloIa() }}</h4>
+          <p class="ia-texto">{{ respostaIa() }}</p>
+        </div>
+        }
+      </div>
+
+      }
+    </div>
+  </div>
+</div>
